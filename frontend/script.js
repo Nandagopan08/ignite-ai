@@ -183,5 +183,81 @@ async function sendMessage(){
         saveChats();
     }
 }
+window.onload = function(){
 
-window.onload = loadChats;
+    loadChats();
+
+    let savedTheme =
+        localStorage.getItem(
+            "igniteTheme"
+        );
+
+    if(savedTheme === "light"){
+
+        document.body.classList.add(
+            "light-theme"
+        );
+    }
+};
+function handleKey(event){
+
+    if(event.key === "Enter" && !event.shiftKey){
+
+        event.preventDefault();
+
+        sendMessage();
+    }
+}
+
+function exportChat(){
+
+    let chat = getCurrentChat();
+
+    let content = "";
+
+    chat.messages.forEach(msg => {
+
+        content +=
+            (msg.type === "user-message"
+                ? "You: "
+                : "Ignite: ")
+            + msg.text.replace(/<br>/g,"\n")
+            + "\n\n";
+    });
+
+    let blob = new Blob(
+        [content],
+        {type:"text/plain"}
+    );
+
+    let a = document.createElement("a");
+
+    a.href = URL.createObjectURL(blob);
+
+    a.download =
+        chat.title.replace(/[^\w]/g,"_")
+        + ".txt";
+
+    a.click();
+}
+
+function toggleTheme(){
+
+    document.body.classList.toggle("light-theme");
+
+    if(
+        document.body.classList.contains(
+            "light-theme"
+        )
+    ){
+        localStorage.setItem(
+            "igniteTheme",
+            "light"
+        );
+    }else{
+        localStorage.setItem(
+            "igniteTheme",
+            "dark"
+        );
+    }
+}

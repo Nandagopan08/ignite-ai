@@ -265,3 +265,38 @@ code{
 #history-list li:hover {
     background: #3a3a3a;
 }
+.light-theme{
+    background:#f5f5f5;
+    color:#111;
+}
+
+.light-theme .sidebar{
+    background:#ffffff;
+    border-right:1px solid #ddd;
+}
+
+.light-theme .chat-container{
+    background:#f5f5f5;
+}
+
+.light-theme .bot-message{
+    background:#e5e5e5;
+    color:#111;
+}
+
+.light-theme #chat-box{
+    background:#f5f5f5;
+}
+
+.light-theme .input-area{
+    background:#ffffff;
+}
+
+.light-theme #history-list li{
+    background:#e5e5e5;
+    color:#111;
+}
+#history-list li.active{
+    background:#0b93f6;
+    color:white;
+}
