@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ignite AI</title>
 
+    <link rel="icon" href="/assets/logo.png">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -12,20 +14,33 @@
 
     <div class="container">
 
+        <!-- Sidebar -->
         <div class="sidebar">
-            <h1>🔥 Ignite</h1>
 
-            <button onclick="location.reload()">
+            <div class="logo">
+                <img src="/assets/logo.png" alt="Ignite AI Logo">
+            </div>
+
+            <button onclick="newChat()">
                 + New Chat
             </button>
+
+            <div id="chat-history">
+                <h3>Recent Chats</h3>
+                <ul id="history-list"></ul>
+            </div>
+
         </div>
 
+        <!-- Main Chat Area -->
         <div class="chat-container">
 
             <div id="chat-box">
+
                 <div class="bot-message">
-                    Hello! I am Ignite AI.
+                    👋 Welcome to Ignite AI. How can I help you today?
                 </div>
+
             </div>
 
             <div class="input-area">
@@ -49,4 +64,5 @@
     <script src="script.js"></script>
 
 </body>
+
 </html>

@@ -10,26 +10,57 @@ body{
     height:100vh;
 }
 
+/* Sidebar */
+
 .sidebar{
-    width:250px;
+    width:280px;
     background:#171717;
     padding:20px;
     display:flex;
     flex-direction:column;
+    border-right:1px solid #2d2d2d;
 }
 
-.sidebar h1{
-    margin-bottom:20px;
+.logo{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top:20px;
+    margin-bottom:30px;
+}
+
+.logo img{
+    width:220px;
+    height:auto;
+}
+
+/* New Chat Button */
+
+.sidebar button{
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:18px;
+    width:100%;
+    background:#303030;
+    color:white;
+    transition:0.3s;
 }
 
 .sidebar button{
-    padding:12px;
-    border:none;
-    border-radius:8px;
-    cursor:pointer;
-    font-size:16px;
-    width:100%;
+    background:linear-gradient(
+        135deg,
+        #0b93f6,
+        #0078ff
+    );
+
+    color:white;
+    font-weight:600;
+    box-shadow:0 4px 15px rgba(11,147,246,.3);
 }
+
+/* Chat Area */
 
 .chat-container{
     flex:1;
@@ -43,60 +74,194 @@ body{
     overflow-y:auto;
 }
 
+/* User Message */
+
 .user-message{
     background:#0b93f6;
-    padding:12px;
-    border-radius:12px;
+    padding:12px 16px;
+    border-radius:18px;
     width:fit-content;
-    max-width:70%;
-    margin:10px 0 10px auto;
+    max-width:60%;
+    margin:12px 0 12px auto;
     color:white;
+    word-wrap:break-word;
 }
+
+/* Bot Message */
 
 .bot-message{
     background:#303030;
-    padding:12px;
-    border-radius:12px;
+    padding:12px 16px;
+    border-radius:18px;
     width:fit-content;
-    max-width:70%;
-    margin:10px 0;
+    max-width:60%;
+    margin:12px 0;
     color:white;
+    word-wrap:break-word;
 }
+
+/* Loading Message */
+
+#loading{
+    opacity:0.7;
+    font-style:italic;
+}
+
+/* Input Area */
 
 .input-area{
     display:flex;
     padding:20px;
     background:#171717;
+    border-top:1px solid #2d2d2d;
 }
 
 #user-input{
     flex:1;
-    padding:12px;
+    padding:15px;
     border:none;
-    border-radius:8px;
+    border-radius:12px;
     font-size:16px;
+    outline:none;
+    background:white;
 }
 
 .input-area button{
     margin-left:10px;
-    padding:12px 20px;
+    padding:15px 25px;
     border:none;
-    border-radius:8px;
+    border-radius:12px;
     cursor:pointer;
     background:#0b93f6;
     color:white;
+    font-size:16px;
+    transition:0.3s;
 }
+
+.input-area button:hover{
+    background:#0877c9;
+}
+
+/* Code Blocks */
+
 pre{
-    background:#111;
+    background:#111111;
     padding:15px;
     border-radius:10px;
     overflow-x:auto;
+    margin-top:10px;
 }
 
 code{
     font-family:Consolas, monospace;
+    color:#00ff99;
 }
-#loading{
-    opacity:0.7;
-    font-style:italic;
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-track{
+    background:#202123;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#555;
+    border-radius:10px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#777;
+}
+#chat-history{
+    margin-top:25px;
+}
+
+#chat-history h3{
+    color:white;
+    margin-bottom:10px;
+}
+
+#history-list{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+#history-list li{
+    padding:10px;
+    margin-bottom:8px;
+    background:#252525;
+    border-radius:8px;
+    cursor:pointer;
+    color:#ddd;
+    transition:0.3s;
+}
+
+#history-list li:hover{
+    background:#0b93f6;
+    color:white;
+}
+.dot{
+    height:8px;
+    width:8px;
+    margin:0 3px;
+    background:white;
+    border-radius:50%;
+    display:inline-block;
+    animation:blink 1.4s infinite both;
+}
+
+.dot:nth-child(2){
+    animation-delay:0.2s;
+}
+
+.dot:nth-child(3){
+    animation-delay:0.4s;
+}
+
+@keyframes blink{
+    0%{
+        opacity:0.2;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0.2;
+    }
+}
+.user-message,
+.bot-message{
+    word-wrap: break-word;
+    line-height: 1.6;
+}
+
+.bot-message{
+    max-width: 70%;
+}
+
+.user-message{
+    max-width: 60%;
+}
+#history-list {
+    list-style: none;
+    padding: 0;
+}
+
+#history-list li {
+    background: #2a2a2a;
+    margin: 8px 0;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#history-list li:hover {
+    background: #3a3a3a;
 }
