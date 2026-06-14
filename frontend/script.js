@@ -2,18 +2,24 @@ let chats = [];
 let currentChatId = null;
 
 function saveChats() {
-    localStorage.setItem("igniteChats", JSON.stringify(chats));
+    localStorage.setItem(
+        "igniteChats",
+        JSON.stringify(chats)
+    );
 }
 
 function loadChats() {
 
-    let saved = localStorage.getItem("igniteChats");
+    let saved =
+        localStorage.getItem(
+            "igniteChats"
+        );
 
-    if(saved){
+    if (saved) {
         chats = JSON.parse(saved);
     }
 
-    if(chats.length === 0){
+    if (chats.length === 0) {
         createNewChat();
     } else {
         currentChatId = chats[0].id;
@@ -27,6 +33,7 @@ function createNewChat(){
     let chat = {
         id: Date.now(),
         title: "New Chat",
+        pinned: false,
         messages: []
     };
 
@@ -41,27 +48,35 @@ function createNewChat(){
     updateHistory();
 }
 
-function newChat(){
+function newChat() {
     createNewChat();
 }
 
-function getCurrentChat(){
-    return chats.find(chat => chat.id === currentChatId);
+function getCurrentChat() {
+
+    return chats.find(
+        chat => chat.id === currentChatId
+    );
 }
 
-function renderChat(){
+function renderChat() {
 
-    let chatBox = document.getElementById("chat-box");
+    let chatBox =
+        document.getElementById(
+            "chat-box"
+        );
 
-    let chat = getCurrentChat();
+    let chat =
+        getCurrentChat();
 
     chatBox.innerHTML = "";
 
-    if(chat.messages.length === 0){
+    if (chat.messages.length === 0) {
 
         chatBox.innerHTML = `
         <div class="bot-message">
-            👋 Welcome to Ignite AI. How can I help you today?
+            👋 Welcome to Ignite AI.
+            How can I help you today?
         </div>
         `;
     }
@@ -70,57 +85,128 @@ function renderChat(){
 
         chatBox.innerHTML += `
         <div class="${msg.type}">
+            <div class="message-time">
+                ${msg.time || ""}
+            </div>
+
             ${msg.text}
         </div>
         `;
     });
 
-    chatBox.scrollTop = chatBox.scrollHeight;
+    chatBox.scrollTop =
+        chatBox.scrollHeight;
 }
 
-function updateHistory(){
+function updateHistory() {
 
-    let historyList = document.getElementById("history-list");
+    let historyList =
+        document.getElementById(
+            "history-list"
+        );
 
     historyList.innerHTML = "";
 
     chats.forEach(chat => {
 
-        let li = document.createElement("li");
+        let li =
+            document.createElement("li");
 
-        li.textContent = chat.title;
+        if (
+            chat.id === currentChatId
+        ) {
+            li.classList.add("active");
+        }
 
-        li.onclick = () => {
+        let title =
+            document.createElement("span");
 
-            currentChatId = chat.id;
+        title.textContent =
+            chat.title;
+
+        title.onclick = () => {
+
+            currentChatId =
+                chat.id;
 
             renderChat();
+
+            updateHistory();
         };
+        let renameBtn =
+            document.createElement("button");
+
+        renameBtn.innerHTML = "✏️";
+
+        renameBtn.className =
+            "rename-chat-btn";
+
+        renameBtn.onclick = (e) => {
+
+            e.stopPropagation();
+
+            renameChat(chat.id);
+        };
+        let deleteBtn =
+            document.createElement(
+                "button"
+            );
+
+        deleteBtn.innerHTML = "🗑️";
+
+        deleteBtn.className =
+            "delete-chat-btn";
+
+        deleteBtn.onclick = (e) => {
+
+            e.stopPropagation();
+
+            deleteChat(chat.id);
+        };
+
+        li.appendChild(title);
+        li.appendChild(renameBtn);
+        li.appendChild(deleteBtn);
 
         historyList.appendChild(li);
     });
 }
 
-async function sendMessage(){
+async function sendMessage() {
 
-    let input = document.getElementById("user-input");
+    let input =
+        document.getElementById(
+            "user-input"
+        );
 
-    let message = input.value.trim();
+    let message =
+        input.value.trim();
 
-    if(message === "") return;
+    if (message === "") return;
 
-    let chat = getCurrentChat();
+    let chat =
+        getCurrentChat();
 
-    if(chat.title === "New Chat"){
+    if (
+        chat.title === "New Chat"
+    ) {
         chat.title =
             message.length > 25
-            ? message.substring(0,25) + "..."
+            ? message.substring(
+                0,
+                25
+            ) + "..."
             : message;
     }
 
     chat.messages.push({
-        type:"user-message",
-        text:message
+        type: "user-message",
+        text: message,
+        time: new Date()
+            .toLocaleTimeString([], {
+                hour: "2-digit",
+                minute: "2-digit"
+            })
     });
 
     renderChat();
@@ -131,7 +217,10 @@ async function sendMessage(){
 
     input.value = "";
 
-    let chatBox = document.getElementById("chat-box");
+    let chatBox =
+        document.getElementById(
+            "chat-box"
+        );
 
     chatBox.innerHTML += `
     <div class="bot-message" id="loading">
@@ -139,43 +228,72 @@ async function sendMessage(){
     </div>
     `;
 
-    try{
+    chatBox.scrollTop =
+        chatBox.scrollHeight;
 
-        let response = await fetch(
-            "http://127.0.0.1:5000/chat",
-            {
-                method:"POST",
-                headers:{
-                    "Content-Type":"application/json"
-                },
-                body:JSON.stringify({
-                    message:message
-                })
-            }
-        );
+    try {
 
-        let data = await response.json();
+        let response =
+            await fetch(
+                "http://127.0.0.1:5000/chat",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+                    body: JSON.stringify({
+                        message: message
+                    })
+                }
+            );
 
-        document.getElementById("loading").remove();
+        let data =
+            await response.json();
 
-        let reply = data.reply.replace(/\n/g,"<br>");
+        document
+            .getElementById(
+                "loading"
+            )
+            .remove();
+
+        let reply =
+            data.reply.replace(
+                /\n/g,
+                "<br>"
+            );
 
         chat.messages.push({
-            type:"bot-message",
-            text:reply
+            type: "bot-message",
+            text: reply,
+            time: new Date()
+                .toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                })
         });
 
         renderChat();
 
         saveChats();
 
-    }catch(error){
+    } catch (error) {
 
-        document.getElementById("loading").remove();
+        document
+            .getElementById(
+                "loading"
+            )
+            .remove();
 
         chat.messages.push({
-            type:"bot-message",
-            text:"Error connecting to Ignite AI"
+            type: "bot-message",
+            text:
+                "Error connecting to Ignite AI",
+            time: new Date()
+                .toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                })
         });
 
         renderChat();
@@ -183,7 +301,131 @@ async function sendMessage(){
         saveChats();
     }
 }
-window.onload = function(){
+
+function handleKey(event) {
+
+    if (
+        event.key === "Enter" &&
+        !event.shiftKey
+    ) {
+        event.preventDefault();
+
+        sendMessage();
+    }
+}
+
+function exportChat() {
+
+    let chat =
+        getCurrentChat();
+
+    let content = "";
+
+    chat.messages.forEach(msg => {
+
+        content +=
+            `[${msg.time || ""}] ` +
+            (
+                msg.type ===
+                "user-message"
+                    ? "You: "
+                    : "Ignite: "
+            ) +
+            msg.text.replace(
+                /<br>/g,
+                "\n"
+            ) +
+            "\n\n";
+    });
+
+    let blob =
+        new Blob(
+            [content],
+            {
+                type: "text/plain"
+            }
+        );
+
+    let a =
+        document.createElement(
+            "a"
+        );
+
+    a.href =
+        URL.createObjectURL(blob);
+
+    a.download =
+        chat.title.replace(
+            /[^\w]/g,
+            "_"
+        ) + ".txt";
+
+    a.click();
+}
+
+function toggleTheme() {
+
+    document.body.classList.toggle(
+        "light-theme"
+    );
+
+    if (
+        document.body.classList.contains(
+            "light-theme"
+        )
+    ) {
+
+        localStorage.setItem(
+            "igniteTheme",
+            "light"
+        );
+
+    } else {
+
+        localStorage.setItem(
+            "igniteTheme",
+            "dark"
+        );
+    }
+}
+
+function deleteChat(chatId) {
+
+    if (
+        !confirm(
+            "Delete this chat?"
+        )
+    ) {
+        return;
+    }
+
+    chats = chats.filter(
+        chat =>
+            chat.id !== chatId
+    );
+
+    if (
+        chats.length === 0
+    ) {
+        createNewChat();
+        return;
+    }
+
+    if (
+        currentChatId === chatId
+    ) {
+        currentChatId =
+            chats[0].id;
+    }
+
+    saveChats();
+
+    renderChat();
+
+    updateHistory();
+}
+
+window.onload = function () {
 
     loadChats();
 
@@ -192,72 +434,39 @@ window.onload = function(){
             "igniteTheme"
         );
 
-    if(savedTheme === "light"){
+    if (
+        savedTheme === "light"
+    ) {
 
         document.body.classList.add(
             "light-theme"
         );
     }
 };
-function handleKey(event){
+function renameChat(chatId){
 
-    if(event.key === "Enter" && !event.shiftKey){
+    let chat =
+        chats.find(
+            c => c.id === chatId
+        );
 
-        event.preventDefault();
-
-        sendMessage();
-    }
-}
-
-function exportChat(){
-
-    let chat = getCurrentChat();
-
-    let content = "";
-
-    chat.messages.forEach(msg => {
-
-        content +=
-            (msg.type === "user-message"
-                ? "You: "
-                : "Ignite: ")
-            + msg.text.replace(/<br>/g,"\n")
-            + "\n\n";
-    });
-
-    let blob = new Blob(
-        [content],
-        {type:"text/plain"}
-    );
-
-    let a = document.createElement("a");
-
-    a.href = URL.createObjectURL(blob);
-
-    a.download =
-        chat.title.replace(/[^\w]/g,"_")
-        + ".txt";
-
-    a.click();
-}
-
-function toggleTheme(){
-
-    document.body.classList.toggle("light-theme");
+    let newTitle =
+        prompt(
+            "Enter new chat name:",
+            chat.title
+        );
 
     if(
-        document.body.classList.contains(
-            "light-theme"
-        )
+        !newTitle ||
+        newTitle.trim() === ""
     ){
-        localStorage.setItem(
-            "igniteTheme",
-            "light"
-        );
-    }else{
-        localStorage.setItem(
-            "igniteTheme",
-            "dark"
-        );
+        return;
     }
+
+    chat.title =
+        newTitle.trim();
+
+    saveChats();
+
+    updateHistory();
 }
